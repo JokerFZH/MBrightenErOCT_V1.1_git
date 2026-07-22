@@ -1,0 +1,28 @@
+# 第三方库、编译产物
+libs/
+x64/
+Debug/
+Release/
+ui/
+rcc/
+
+# 大型文档、压缩包、媒体文件
+*.pptx
+*.docx
+*.pdf
+*.zip
+*.rar
+*.7z
+*.bmp
+*.png
+*.raw
+*.tiff
+*.avi
+*.mp4
+
+# SVN缓存
+.svn/
+# 临时文件
+*.log
+*.bak
+*.tmp

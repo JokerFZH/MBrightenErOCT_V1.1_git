@@ -1,0 +1,53 @@
+<RCC>
+    <qresource prefix="/GOYI_3DViewer">
+        <file>resource/contrast.png</file>
+        <file>resource/contrast48.png</file>
+        <file>resource/contrast2.png</file>
+        <file>resource/administer.png</file>
+    </qresource>
+    <qresource prefix="/set">
+        <file>resource/setting.png</file>
+    </qresource>
+    <qresource prefix="/new/open">
+        <file>resource/file-open48.png</file>
+        <file>resource/file-open32.png</file>
+        <file>resource/open.png</file>
+        <file>resource/file-open.png</file>
+    </qresource>
+    <qresource prefix="/refresh">
+        <file>resource/refresh48.png</file>
+        <file>resource/refresh.png</file>
+        <file>resource/refresh2.png</file>
+    </qresource>
+    <qresource prefix="/logo">
+        <file>resource/3D.png</file>
+        <file>resource/logo.png</file>
+        <file>resource/3D.ico</file>
+        <file>main_logo.png</file>
+        <file>resource/CheckBoxChecked.png</file>
+        <file>resource/SliderHandle.svg</file>
+        <file>resource/SliderHandle.png</file>
+        <file>resource/RadioButtonChecked.png</file>
+        <file>resource/RadioButtonNor.png</file>
+        <file>resource/CheckBoxUnChecked.png</file>
+        <file>resource/logo-pic-2.png</file>
+        <file>resource/DisableCheckBoxChecked.png</file>
+        <file>resource/DisableCheckBoxUnChecked.png</file>
+        <file>resource/logo-pic-1.png</file>
+        <file>resource/logo.gif</file>
+        <file>resource/waiting.gif</file>
+    </qresource>
+    <qresource prefix="/help">
+        <file>resource/help.png</file>
+    </qresource>
+    <qresource prefix="/scale">
+        <file>resource/scale.png</file>
+    </qresource>
+    <qresource prefix="/Login">
+        <file>resource/login.png</file>
+        <file>resource/pass.png</file>
+        <file>resource/pass_unselected.png</file>
+        <file>resource/user.png</file>
+        <file>resource/user_unselected.png</file>
+    </qresource>
+</RCC>
