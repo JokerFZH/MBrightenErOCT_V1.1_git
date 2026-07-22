@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @page { size: A4 landscape; margin: 15mm; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Microsoft YaHei"; }
+        body { width: 277mm; height: 190mm; font-size: 14px; line-height: 1.6; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; font-size: 16px; font-weight: bold; }
+        .patient-info { display: flex; flex-wrap: wrap; margin-bottom: 15px; }
+        .info-item { width: 25%; margin-bottom: 8px; }
+        .info-item span { font-weight: bold; }
+        .scan-params { margin-bottom: 15px; }
+        .oct-image { text-align: center; height: 70mm; margin-bottom: 10px; }
+        .oct-image img { max-height: 100%; border: 1px solid #ccc; }
+        .scale { text-align: right; margin-top: 5px; }
+        .trend-image { text-align: center; height: 30mm; margin-bottom: 15px; }
+        .trend-image img { max-height: 100%; }
+        .evaluation { margin-bottom: 20px; min-height: 30px; }
+        .footer { display: flex; justify-content: space-between; align-items: flex-end; padding-top: 10px; border-top: 1px solid #333; }
+        .signature { width: 25%; }
+        .signature-line { border-bottom: 1px solid #333; height: 30px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div>{{reportType}}</div>
+        <div>{{hospitalName}}</div>
+        <div>{{eyeSide}}</div>
+        <div>{{companyName}}</div>
+    </div>
+
+    <div class="patient-info">
+        <div class="info-item"><span>姓名：</span>{{patientName}}</div>
+        <div class="info-item"><span>性别：</span>{{gender}}</div>
+        <div class="info-item"><span>长度：</span>{{scanLength}}</div>
+        <div class="info-item"><span>景深：</span>{{scanDepth}}</div>
+        <div class="info-item"><span>宽度：</span>{{scanWidth}}</div>
+        <div class="info-item"><span>出生日期：</span>{{birthDate}}</div>
+        <div class="info-item"><span>ID：</span>{{patientId}}</div>
+        <div class="info-item"><span>采集时间：</span>{{acquisitionTime}}</div>
+    </div>
+
+    <div class="scan-params">
+        平均：{{averageValue}}&nbsp;&nbsp;&nbsp;&nbsp;索引：{{indexValue}}&nbsp;&nbsp;&nbsp;&nbsp;方向角：{{directionAngle}}&nbsp;&nbsp;&nbsp;&nbsp;{{scale}}
+    </div>
+
+    <div class="oct-image">
+        <img src="{{octImagePath}}" alt="OCT图像">
+    </div>
+
+    <div class="trend-image">
+        <div style="text-align: left; margin-bottom: 5px;">趋势图</div>
+        <img src="{{trendImagePath}}" alt="趋势图">
+    </div>
+
+    <div class="evaluation">
+        <strong>评价：</strong>{{evaluation}}
+    </div>
+
+    <div class="footer">
+        <div class="signature">
+            <div>签字：</div>
+            <div class="signature-line">{{signature}}</div>
+        </div>
+        <div>报告时间：{{reportTime}}</div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @page { size: A4 landscape; margin: 12mm; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Microsoft YaHei"; }
+        body { width: 280mm; height: 195mm; font-size: 13px; line-height: 1.5; }
+        .header { display: flex; flex-direction: column; align-items: center; margin-bottom: 15px; font-weight: bold; }
+        .header-row { display: flex; justify-content: space-between; width: 100%; margin-bottom: 5px; font-size: 16px; }
+        .patient-info { display: flex; flex-wrap: wrap; margin-bottom: 15px; }
+        .info-item { width: 33%; margin-bottom: 8px; }
+        .info-item span { font-weight: bold; }
+        .image-row { display: flex; gap: 15px; margin-bottom: 10px; height: 70mm; }
+        .image-card { flex: 1; text-align: center; }
+        .image-card img { max-height: 80%; border: 1px solid #ccc; }
+        .params { margin-bottom: 8px; text-align: left; }
+        .scale { text-align: right; margin-top: 5px; }
+        .trend-row { display: flex; gap: 15px; margin-bottom: 15px; height: 30mm; }
+        .trend-card { flex: 1; text-align: center; }
+        .trend-card img { max-height: 100%; }
+        .evaluation { margin-bottom: 20px; min-height: 30px; }
+        .footer { display: flex; justify-content: space-between; align-items: flex-end; padding-top: 10px; border-top: 1px solid #333; }
+        .signature { width: 25%; }
+        .signature-line { border-bottom: 1px solid #333; height: 25px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-row">
+            <div>{{reportType}}</div>
+            <div>{{hospitalName}}</div>
+            <div>{{reportTag}}</div>
+            <div>{{eyeSide}}</div>
+            <div>{{companyName}}</div>
+        </div>
+    </div>
+
+    <div class="patient-info">
+        <div class="info-item"><span>姓名：</span>{{patientName}}</div>
+        <div class="info-item"><span>ID：</span>{{patientId}}</div>
+        <div class="info-item"><span>性别：</span>{{gender}}</div>
+        <div class="info-item"><span>出生日期：</span>{{birthDate}}</div>
+    </div>
+
+    <div class="image-row">
+        <div class="image-card">
+            <div class="params">采集时间：{{img1AcqTime}}</div>
+            <div class="params">规格：{{spec}} 景深：{{scanDepth}}</div>
+            <div class="params">平均：{{img1Average}}&nbsp;&nbsp;索引：{{img1Index}}&nbsp;&nbsp;方向角：{{img1Angle}}</div>
+            <img src="{{img1Path}}" alt="OCT图像1">
+            <div class="scale">{{img1Scale}}</div>
+        </div>
+        <div class="image-card">
+            <div class="params">采集时间：{{img2AcqTime}}</div>
+            <div class="params">规格：{{spec}} 景深：{{scanDepth}}</div>
+            <div class="params">平均：{{img2Average}}&nbsp;&nbsp;索引：{{img2Index}}&nbsp;&nbsp;方向角：{{img2Angle}}</div>
+            <img src="{{img2Path}}" alt="OCT图像2">
+            <div class="scale">{{img2Scale}}</div>
+        </div>
+    </div>
+
+    <div class="trend-row">
+        <div class="trend-card">
+            <div style="text-align: left; margin-bottom: 5px;">OD 趋势图</div>
+            <img src="{{trendImagePath}}" alt="OD趋势图">
+        </div>
+        <div class="trend-card">
+            <div style="text-align: left; margin-bottom: 5px;">OS 趋势图</div>
+            <img src="{{trendImagePath}}" alt="OS趋势图">
+        </div>
+    </div>
+
+    <div class="evaluation">
+        <strong>评价：</strong>{{evaluation}}
+    </div>
+
+    <div class="footer">
+        <div class="signature">
+            <div>签字：</div>
+            <div class="signature-line">{{signature}}</div>
+        </div>
+        <div>报告时间：{{reportTime}}</div>
+    </div>
+</body>
+</html>

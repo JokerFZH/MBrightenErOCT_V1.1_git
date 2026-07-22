@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            width: 3508px;
+            height: 2480px;
+            margin: 0;
+            padding: 0;
+            font-family: "SimHei", sans-serif;
+            background: #fff;
+            position: relative;
+        }
+
+       .abs {
+            position: absolute;
+        }
+
+       .divider {
+            border-bottom: 1px solid #000;
+        }
+
+        /* 医院名称和设备厂商样式集 */
+       .hospital-device-style {
+            font-size: 68px;
+            color: #fc5b15;
+            text-align: center;
+			font-weight: bold;   /* 加粗字体 */
+        }
+
+        /* 通用其他文字样式集 */
+       .general-other-text-style {
+            font-size: 64px;
+            color: #000;
+            text-align: center;
+        }
+
+        /* 病人信息样式集 */
+       .patient-info-style {
+            font-size: 48px;
+            color: #000;
+            text-align: justify;
+        }
+
+        /* 页尾信息样式集 */
+       .footer-info-style {
+            font-size: 48px;
+            color: #000;
+            text-align: center;
+        }
+
+        /* 空值隐藏类 */
+       .hidden {
+            display: none;
+        }
+
+        /* 单线无趋势图内容文字样式集 */
+       .single-line-content-style {
+            font-size: 32px;
+            color: #fff;
+            text-align: center;
+        }
+		
+        /* 单线无趋势图时间样式 */
+       .single-line-content-times {
+            font-size: 48px;
+            color: #000;
+            text-align: center;
+        }
+		
+<!--         /* ========== 新增：打印优化 ========== */
+        /* 1. 设置纸张为 A4 横向，边距为 0 */
+        @page {
+            size: A1 landscape;
+            margin: 0;
+        }
+
+        /* 2. 打印时强制 body 尺寸为 100%，并禁止任何分页 */
+        @media print {
+            body {
+                width: 100%;
+                height: auto;
+                margin: 0;
+                padding: 0;
+                /* 确保所有内容都在一页内 */
+                page-break-inside: avoid;
+                page-break-after: avoid;
+                page-break-before: avoid;
+            }
+            /* 禁止任何元素内部换页 */
+            div, img, .abs {
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+            /* 确保图片按原始比例缩放，不超出页面 */
+            img {
+                max-width: 100%;
+                height: auto;
+            }
+        }
+		 -->
+    </style>
+</head>
+<body>
+
+<body>
+    <!-- 通用头部区域 -->
+    <div class="abs general-other-text-style" style="left: 50px; top: 0; height: 100px;">{{reportType}}</div>
+    <div class="abs hospital-device-style" style="left: 1154px; top: 0; width: 1200px; height: 100px;">{{hospitalName}}</div>
+    <div class="abs general-other-text-style" style="left: 2658px; top: 0; height: 100px;">{{eyeSide}}</div>
+    <div class="abs hospital-device-style" style="left: 3108px; top: 0; width: 300px; height: 100px;">牧光医疗</div>
+    <div class="abs divider" style="left: 0; top: 100px; width: 3508px; height: 0;"></div>
+
+    <!-- 病人信息区域 -->
+    <div class="abs patient-info-style" style="left: 100px; top: 100px; height: 80px;">姓名:{{patientName}}</div>
+    <div class="abs patient-info-style" style="left: 100px; top: 180px; height: 80px;">ID:{{patientId}}</div>
+    <div class="abs patient-info-style" style="left: 1400px; top: 100px; width: 600px; height: 80px;">性别:{{gender}}</div>
+    <div class="abs patient-info-style" style="left: 1400px; top: 180px; width: 600px; height: 80px;">出生日期:{{birthDate}}</div>
+    <!-- 扫描参数区域 -->
+    <div class="abs patient-info-style {{#if scanLength}}{{else}}hidden{{/if}}" style="left: 2658px; top: 100px; width: 350px; height: 80px;">长度:{{scanLength}}</div>
+    <div class="abs patient-info-style {{#if scanDepth}}{{else}}hidden{{/if}}" style="left: 3058px; top: 100px; width: 350px; height: 80px;">{{scanDepth}}</div>
+    <div class="abs patient-info-style {{#if scanWidth}}{{else}}hidden{{/if}}" style="left: 2658px; top: 180px; width: 350px; height: 80px;">宽度:{{scanWidth}}</div>
+    <div class="abs divider" style="left: 0; top: 260px; width: 3508px; height: 0;"></div>
+
+    <!-- 单线不带趋势图内容区域 上-->
+    <img class="abs" src="{{octEnfacePath}}" alt="enface图片" style="left: 350px; top: 364px; width: 950px; height: 950px;">
+    <img class="abs" src="{{octImagePath}}" alt="b-scan图" style="left: 1363px; top: 364px; width: 1900px; height: 950px;">
+    <div class="abs single-line-content-times" style="left: 1944px; top: 295px; width: 900px; height: 70px;">采集时间:{{acquisitionTime}}</div>
+    <div class="abs single-line-content-style {{#if indexValue}}{{else}}hidden{{/if}}" style="left: 3180px; top: 1762px; width: 220px; height: 49px;">{{indexValue}}</div>
+    <div class="abs single-line-content-style {{#if directionAngle}}{{else}}hidden{{/if}}" style="left: 3096px; top: 1810px; width: 310px; height: 50px;">{{directionAngle}}</div>
+
+    <!-- 单线不带趋势图内容区域 下-->
+    <img class="abs" src="{{octEnfacePathSecond}}" alt="enface图片" style="left: 350px; top: 1418px; width: 950px; height: 950px;">
+    <img class="abs" src="{{octImagePathSecond}}" alt="b-scan图" style="left: 1363px; top: 1418px; width: 1900px; height: 950px;">
+    <div class="abs single-line-content-times" style="left: 1944px; top: 1355px; width: 900px; height: 70px;">采集时间:{{acquisitionTimeSecond}}</div>
+    <div class="abs single-line-content-style {{#if indexValueSecond}}{{else}}hidden{{/if}}" style="left: 3180px; top: 1762px; width: 220px; height: 49px;">{{indexValueSecond}}</div>
+    <div class="abs single-line-content-style {{#if directionAngleSecond}}{{else}}hidden{{/if}}" style="left: 3096px; top: 1810px; width: 310px; height: 50px;">{{directionAngleSecond}}</div>
+    
+	<!-- 通用尾部区域 -->
+    <div class="abs divider" style="left: 0; top: 2370px; width: 3508px; height: 0;"></div>	
+    <div class="abs footer-info-style" style="left: 50px; top: 2370px; width: 1900px; height: 100px;">
+    评价：<span contenteditable="true" id="evalEdit"
+          style="display:inline-block; min-width:1500px;
+                 outline:none; font-size:48px; text-align: left;">
+        {{evaluation}}
+    </span>
+	</div>
+	
+    <div class="abs footer-info-style" style="left: 1950px; top: 2370px; width: 500px; height: 100px;">签字:{{signature}}</div>
+    <div class="abs footer-info-style" style="left: 2630px; top: 2370px; width: 870px; height: 100px;">报告时间:{{reportTime}}</div>
+</body>
+
+</html>
